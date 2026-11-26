@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>웨딩 릴 스튜디오</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="사진·음악·가사로 식전영상과 축가영상을 만드는 무료 웹 편집기">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@300;500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@300;500;700&family=Noto+Serif+KR:wght@300;500;700&family=Song+Myung&family=Great+Vibes&family=Parisienne&family=Dancing+Script:wght@500&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>웨딩 릴 스튜디오</h1>
+      <p>사진 · 음악 · 가사로 만드는 식전영상 / 축가영상</p>
+    </div>
+  </div>
+  <div class="mode" role="group" aria-label="영상 종류">
+    <button type="button" data-mode="pre" aria-pressed="true">식전영상</button>
+    <button type="button" data-mode="song" aria-pressed="false">축가영상</button>
+  </div>
+  <div class="top-actions">
+    <button type="button" class="btn" id="btnSaveFile">작업 파일 저장</button>
+    <button type="button" class="btn" id="btnLoadFile">불러오기</button>
+    <input type="file" id="fileProject" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage-col" aria-label="미리보기">
+    <div class="stage-wrap" id="stageWrap"><canvas id="stage" width="1920" height="1080"></canvas></div>
+    <div class="transport">
+      <button type="button" class="icon" id="btnRewind" aria-label="처음으로">⏮</button>
+      <button type="button" class="icon play" id="btnPlay" aria-label="재생">▶</button>
+      <input type="range" id="seek" min="0" max="30" step="0.01" value="0" aria-label="재생 위치">
+      <span class="time" id="timeLabel">0:00 / 0:30</span>
+      <button type="button" class="icon" id="btnFull" aria-label="전체화면">⛶</button>
+    </div>
+    <p class="stage-meta" id="stageMeta"></p>
+  </section>
+
+  <section class="panel-col" aria-label="설정">
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <div id="panels"></div>
+  </section>
+</main>
+
+<div class="modal" id="photoModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="photoTitle">
+    <header>
+      <h2 id="photoTitle">사진 편집</h2>
+      <button type="button" class="btn ghost small" data-close>닫기</button>
+    </header>
+    <div class="photo-edit">
+      <div>
+        <canvas id="photoCanvas" width="640" height="640"></canvas>
+        <p class="hint">사진을 끌어서 위치를 옮길 수 있어요</p>
+      </div>
+      <div class="ctl" id="photoCtl"></div>
+    </div>
+    <footer>
+      <button type="button" class="btn danger spacer" id="phDelete">이 사진 삭제</button>
+      <button type="button" class="btn" id="phPrev">← 앞 사진</button>
+      <button type="button" class="btn" id="phNext">다음 사진 →</button>
+      <button type="button" class="btn primary" data-close>완료</button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal" id="exportModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="exportTitle" style="width:min(520px,100%)">
+    <header><h2 id="exportTitle">영상 만드는 중</h2></header>
+    <div class="export-state">
+      <div class="progress"><i id="expBar"></i></div>
+      <p id="expText">준비 중…</p>
+      <p class="tip">영상은 실제 길이만큼 재생하면서 녹화돼요. <b>이 탭을 닫거나 다른 탭으로 옮기지 마세요.</b> 화면이 가려지면 녹화가 멈출 수 있어요.</p>
+      <a class="btn primary block" id="expLink" hidden>영상 파일 다시 받기</a>
+    </div>
+    <footer>
+      <button type="button" class="btn" id="expCancel">취소</button>
+      <button type="button" class="btn primary" id="expDone" hidden>닫기</button>
+    </footer>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer class="site">작업 내용은 이 브라우저에 자동 저장돼요. 다른 컴퓨터로 옮길 때는 [작업 파일 저장]을 이용하세요.</footer>
+<script src="app.js"></script>
+</body>
+</html>
